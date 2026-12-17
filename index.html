@@ -60,7 +60,7 @@
   <!-- ═══ Fonts ═══ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" crossorigin="anonymous" />
 
   <!-- ═══ Stylesheet ═══ -->
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -74,25 +74,29 @@
        HEADER
   ═══════════════════════════════════════════ -->
   <header class="site-header" role="banner">
-    <a href="#home" class="header-logo" aria-label="Daniel Carril — back to top">
+    <a href="#home" class="header-logo" aria-label="Daniel Carril — back to top" data-i18n-attr="aria-label: header.logo">
       DC<span>.</span>
     </a>
 
-    <nav aria-label="Main navigation">
-      <a href="#home"    class="nav-link active">Home</a>
-      <a href="#brands"  class="nav-link">Brands</a>
-      <a href="#work"    class="nav-link">Work</a>
-      <a href="#contact" class="nav-link">Contact</a>
+    <nav class="main-nav" aria-label="Main navigation" data-i18n-attr="aria-label: nav.label">
+      <a href="#home"    class="nav-link active" data-i18n="nav.home">Home</a>
+      <a href="#brands"  class="nav-link" data-i18n="nav.brands">Brands</a>
+      <a href="#work"    class="nav-link" data-i18n="nav.work">Work</a>
+      <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label: lang.label">
+        <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+      </div>
       <button class="theme-toggle" aria-label="Switch to light theme">
         <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <a href="#contact" class="btn-hire" aria-label="Hire Daniel Carril">Hire me</a>
+      <a href="#contact" class="btn-hire" aria-label="Hire Daniel Carril" data-i18n="header.hire" data-i18n-attr="aria-label: header.hire.aria">Hire me</a>
 
-      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+      <button class="menu-toggle" aria-label="Open navigation menu" data-i18n-attr="aria-label: menu.open" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -104,56 +108,63 @@
     <!-- ═══════════════════════════════════════════
          HERO
     ═══════════════════════════════════════════ -->
-    <section id="home" aria-labelledby="hero-heading">
-      
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+
+      <!-- Full background image + readability overlay (swap the SVGs in style.css for a photo) -->
+      <div class="hero-bg" aria-hidden="true"></div>
+
       <div class="hero-inner">
-        
+
         <div class="hero-left">
           <div class="hero-eyebrow">
             <div class="hero-eyebrow-bar" aria-hidden="true"></div>
-            <span class="hero-eyebrow-text">Available for projects and hiring</span>
+            <span class="hero-eyebrow-text" data-i18n="hero.eyebrow">Available for projects and hiring</span>
           </div>
 
-          <h1 id="hero-heading" class="hero-heading">
-            Full Stack<br>Developer
-          </h1>
+          <h1 id="hero-heading" class="hero-heading" data-i18n="hero.heading">Product Owner <span class="hero-amp">&amp;</span><br>Full Stack Developer</h1>
 
-          <p class="hero-sub">
-            AI-augmented Full Stack Developer specializing in Spec-Driven Development (SDD) and agentic workflows to deliver high-velocity, production-grade software.<br>
-            I design and engineer end-to-end digital solutions — from contract-first architecture and resilient APIs to reactive, user-centric web and mobile applications.<br>
-            Bridging rigorous engineering standards with modern AI velocity to build reliable, scalable digital products from concept to production.
-          </p>
+          <p class="hero-sub" data-i18n="hero.sub">AI-augmented developer specializing in Spec-Driven Development with OpenSpec and agentic workflows. I build reliable, scalable web and mobile products, from contract-first APIs to production.</p>
 
           <p class="hero-platforms">Web &nbsp;·&nbsp; Web App &nbsp;·&nbsp; iOS &nbsp;·&nbsp; Android</p>
 
           <div class="hero-ctas">
-            <a href="#work"   class="btn-primary"  aria-label="See my portfolio work">See my work</a>
+            <a href="#work"    class="btn-primary"   aria-label="See my portfolio work" data-i18n="hero.cta.work" data-i18n-attr="aria-label: hero.cta.work.aria">See my work</a>
+            <a href="#contact" class="btn-secondary" aria-label="Go to the contact section" data-i18n="hero.cta.contact" data-i18n-attr="aria-label: hero.cta.contact.aria">Contact</a>
             <!-- CV DOWNLOAD OPTION <a href="/cv.pdf" class="btn-secondary" aria-label="Download my CV" download>Download CV</a> -->
           </div>
         </div>
 
-        <aside aria-label="Profile card">
-          <div class="profile-card">
-            <div class="profile-avatar" aria-hidden="true">
-              
-                <img src="assets/images/foto_profile.jpg" alt="Daniel Carril profile photo" />
-            
+        <aside class="stack-card" aria-label="Profile and tech stack" data-i18n-attr="aria-label: card.aria">
+          <div class="stack-card-head">
+            <img src="assets/images/foto_profile.jpg" alt="Daniel Carril profile photo" class="stack-card-avatar" data-i18n-attr="alt: card.photo" />
+            <div class="stack-card-id">
+              <p class="stack-card-name">Daniel Carril</p>
+              <p class="stack-card-role" data-i18n="card.role">Product Owner &amp; Full&nbsp;Stack Developer</p>
             </div>
-            <p class="profile-name">Daniel Carril</p>
-            <p class="profile-role">Full Stack Developer</p>
-            <div class="profile-divider" aria-hidden="true"></div>
-            <div class="profile-tags" aria-label="Technology skills">
-              <span class="tag">React</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">Supabase</span>
-              <span class="tag">Python</span>
-              <span class="tag">TypeScript</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">Wordpress</span>
+            <span class="stack-card-badge"><span class="available-dot" aria-hidden="true"></span><span data-i18n="card.available">Available</span></span>
+          </div>
+
+          <h2 class="stack-card-title" data-i18n="card.stack">Tech stack</h2>
+          <div class="stack-groups">
+            <div class="stack-group stack-group--highlight">
+              <p class="stack-label" data-i18n="stack.spec">Spec &amp; AI workflow</p>
+              <ul class="stack-chips"><li>OpenSpec</li><li>Spec-Driven Dev</li><li data-i18n="stack.agents">AI agents</li><li>pytest</li></ul>
             </div>
-            <div class="profile-available">
-              <span class="available-dot" aria-hidden="true"></span>
-              <span>Available for work</span>
+            <div class="stack-group">
+              <p class="stack-label">Frontend</p>
+              <ul class="stack-chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Astro</li></ul>
+            </div>
+            <div class="stack-group">
+              <p class="stack-label" data-i18n="stack.backend">Backend &amp; CMS</p>
+              <ul class="stack-chips"><li>Node.js</li><li>Python</li><li>Azure Functions</li><li>WordPress</li></ul>
+            </div>
+            <div class="stack-group">
+              <p class="stack-label" data-i18n="stack.db">Databases</p>
+              <ul class="stack-chips"><li>Supabase · PostgreSQL</li><li>Firebase</li><li>Azure Cosmos DB</li></ul>
+            </div>
+            <div class="stack-group">
+              <p class="stack-label" data-i18n="stack.cicd">CI/CD &amp; cloud</p>
+              <ul class="stack-chips"><li>GitHub</li><li>Netlify</li><li>Cloudflare</li><li>Firebase Hosting</li></ul>
             </div>
           </div>
         </aside>
@@ -162,7 +173,7 @@
 
       <div class="scroll-arrow-wrap" aria-hidden="true">
         <a href="#brands" class="scroll-arrow" aria-label="Scroll to brands section">
-          <span class="scroll-arrow-label">scroll</span>
+          <span class="scroll-arrow-label" data-i18n="scroll">scroll</span>
           <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
             <path d="M1 1L7 7L13 1" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -175,9 +186,9 @@
          BRANDS STRIP
     ═══════════════════════════════════════════ -->
     <section id="brands" aria-labelledby="brands-heading">
-      <h2 id="brands-heading" class="brands-label">Brands I've worked with</h2>
+      <h2 id="brands-heading" class="brands-label" data-i18n="brands.heading">Brands I've worked with</h2>
 
-      <div class="brands-track-wrap" role="marquee" aria-live="off" aria-label="Scrolling list of brands">
+      <div class="brands-track-wrap" role="marquee" aria-live="off" aria-label="Scrolling list of brands" data-i18n-attr="aria-label: brands.aria">
         <div class="brands-track">
           <!-- ─── original set ─── -->
           <div class="brand-chip">
@@ -215,7 +226,7 @@
 
       <div class="scroll-arrow-wrap" aria-hidden="true">
         <a href="#work" class="scroll-arrow" aria-label="Scroll to portfolio section">
-          <span class="scroll-arrow-label">scroll</span>
+          <span class="scroll-arrow-label" data-i18n="scroll">scroll</span>
           <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
             <path d="M1 1L7 7L13 1" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -231,16 +242,16 @@
 
       <div class="work-header fade-up">
         <div class="work-header-left">
-          <p class="section-label">Portfolio</p>
-          <h2 id="work-heading" class="section-title">My Work</h2>
+          <p class="section-label" data-i18n="work.label">Portfolio</p>
+          <h2 id="work-heading" class="section-title" data-i18n="work.heading">My Work</h2>
         </div>
-        <div class="carousel-controls" aria-label="Portfolio carousel controls">
-          <button class="carousel-btn" id="prevBtn" aria-label="Previous project">
+        <div class="carousel-controls" aria-label="Portfolio carousel controls" data-i18n-attr="aria-label: work.controls">
+          <button class="carousel-btn" id="prevBtn" aria-label="Previous project" data-i18n-attr="aria-label: work.prev">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
-          <button class="carousel-btn" id="nextBtn" aria-label="Next project">
+          <button class="carousel-btn" id="nextBtn" aria-label="Next project" data-i18n-attr="aria-label: work.next">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -248,101 +259,101 @@
         </div>
       </div>
 
-      <div class="carousel-outer" role="region" aria-label="Project portfolio carousel">
+      <div class="carousel-outer" role="region" aria-label="Project portfolio carousel" data-i18n-attr="aria-label: work.carousel">
         <div class="carousel-track" id="carouselTrack">
 
-          <article class="project-card fade-up" aria-label="Project: Ixon Kron Corporate Website">
-            <div class="project-thumb thumb-ixon" role="img" aria-label="Ixon Kron global trading group wordmark">
+          <article class="project-card fade-up" aria-label="Project: Ixon Kron Corporate Website" data-i18n-attr="aria-label: p1.aria">
+            <div class="project-thumb thumb-ixon" role="img" aria-label="Ixon Kron global trading group wordmark" data-i18n-attr="aria-label: p1.thumb">
               <div class="thumb-ixon-content">
                 <span class="thumb-ixon-title">IXON KRON</span>
                 <span class="thumb-ixon-subtitle">A GLOBAL TRADING GROUP</span>
                 <span class="thumb-ixon-hubs">PY · US · DXB · HKG</span>
               </div>
-              <span class="project-status status-live">Live</span>
+              <span class="project-status status-live" data-i18n="p1.status">Live</span>
             </div>
             <div class="project-body">
-              <span class="project-type-tag">Corporate Website</span>
+              <span class="project-type-tag" data-i18n="p1.type">Corporate Website</span>
               <h3 class="project-title">Ixon Kron Trading Group</h3>
               <p class="project-stack">Astro · Cloudflare · i18n (EN · ES · FR · ZH · AR)</p>
-              <p class="project-desc">Multilingual corporate platform for an international commodity trading group, engineered with Astro for static-first rendering and near-zero client-side JavaScript, and built through an AI-driven development workflow.Implements locale-prefixed i18n routing across five languages (EN, ES, FR, ZH, AR) with hreflang alternates, x-default fallback, and full right-to-left layout support for Arabic. Deployed on Cloudflare's edge network with a hardened security posture: strict hash-based Content Security Policy (default-src 'none'), HSTS, cross-origin isolation headers, and a locked-down Permissions-Policy. Lead capture runs through a same-origin enquiry API protected by Cloudflare Turnstile and a honeypot field. Self-hosted WOFF2 fonts, Schema.org JSON-LD structured data, and an auto-generated sitemap index round out performance and technical SEO.</p>
+              <p class="project-desc" data-i18n="p1.desc">Multilingual corporate platform for an international commodity trading group, engineered with Astro for static-first rendering and near-zero client-side JavaScript, and built through an AI-driven development workflow.Implements locale-prefixed i18n routing across five languages (EN, ES, FR, ZH, AR) with hreflang alternates, x-default fallback, and full right-to-left layout support for Arabic. Deployed on Cloudflare's edge network with a hardened security posture: strict hash-based Content Security Policy (default-src 'none'), HSTS, cross-origin isolation headers, and a locked-down Permissions-Policy. Lead capture runs through a same-origin enquiry API protected by Cloudflare Turnstile and a honeypot field. Self-hosted WOFF2 fonts, Schema.org JSON-LD structured data, and an auto-generated sitemap index round out performance and technical SEO.</p>
               <div class="project-divider" aria-hidden="true"></div>
               <div class="project-links">
-                <a href="https://ixonkron.com/" class="project-link" aria-label="View live Ixon Kron website">Live ↗</a>
+                <a href="https://ixonkron.com/" class="project-link" aria-label="View live Ixon Kron website" data-i18n="link.live" data-i18n-attr="aria-label: p1.link">Live ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="project-card fade-up" aria-label="Project: Serra Nature Access Automation">
-            <div class="project-thumb thumb-serra" role="img" aria-label="Serra Nature luxury boutique hotel logo">
+          <article class="project-card fade-up" aria-label="Project: Serra Nature Access Automation" data-i18n-attr="aria-label: p2.aria">
+            <div class="project-thumb thumb-serra" role="img" aria-label="Serra Nature luxury boutique hotel logo" data-i18n-attr="aria-label: p2.thumb">
               <div class="thumb-serra-content">
                 <img src="assets/images/serra_nature_logo.png" alt="Serra Nature logo" class="thumb-serra-img" loading="lazy" />
                 <span class="thumb-serra-title">SERRA NATURE</span>
                 <span class="thumb-serra-subtitle">LUXURY VILLAS · HOTEL BOUTIQUE</span>
               </div>
-              <span class="project-status status-live">In production</span>
+              <span class="project-status status-live" data-i18n="p2.status">In production</span>
             </div>
             <div class="project-body">
-              <span class="project-type-tag">Automation · Backend</span>
-              <h3 class="project-title">Serra Nature Access System</h3>
+              <span class="project-type-tag" data-i18n="p2.type">Automation · Backend</span>
+              <h3 class="project-title" data-i18n="p2.title">Serra Nature Access System</h3>
               <p class="project-stack">Python · asyncio · OAuth 2.0 · WhatsApp Cloud API · SMTP · pytest</p>
-              <p class="project-desc">Mission-critical access automation engineered for an upscale 15-villa boutique resort in Sierra Calderona. Built with AI-driven development, architected through Spec-Driven Development (SDD), contract-first schemas, and ADRs. Synchronizes Avirato PMS bookings in real time with Akiles Cloud IoT smart locks to automatically issue, modify, and revoke digital PINs and Bluetooth keys across reservation lifecycles. Features an asynchronous multi-channel notification engine delivering access credentials via WhatsApp Cloud API and transactional SMTP. Integrated intelligent memory caching cut third-party API rate-limit calls by ~100×, backed by comprehensive pytest suites.</p>
+              <p class="project-desc" data-i18n="p2.desc">Mission-critical access automation engineered for an upscale 15-villa boutique resort in Sierra Calderona. Built with AI-driven development, architected through Spec-Driven Development (SDD), contract-first schemas, and ADRs. Synchronizes Avirato PMS bookings in real time with Akiles Cloud IoT smart locks to automatically issue, modify, and revoke digital PINs and Bluetooth keys across reservation lifecycles. Features an asynchronous multi-channel notification engine delivering access credentials via WhatsApp Cloud API and transactional SMTP. Integrated intelligent memory caching cut third-party API rate-limit calls by ~100×, backed by comprehensive pytest suites.</p>
               <div class="project-divider" aria-hidden="true"></div>
               <div class="project-links">
-                <span class="project-link project-link-private">Private client repo</span>
+                <span class="project-link project-link-private" data-i18n="link.private">Private client repo</span>
               </div>
             </div>
           </article>
 
-          <article class="project-card fade-up" aria-label="Project: Logistics SaaS Platform">
-            <div class="project-thumb thumb-logo" role="img" aria-label="Logistics SaaS Platform logo">
-              <img src="assets/images/logo3_tracker.png" alt="Tracker 365 logistics platform" loading="lazy" />
-              <span class="project-status status-live">Live · Active development</span>
+          <article class="project-card fade-up" aria-label="Project: Logistics SaaS Platform" data-i18n-attr="aria-label: p3.aria">
+            <div class="project-thumb thumb-logo" role="img" aria-label="Logistics SaaS Platform logo" data-i18n-attr="aria-label: p3.thumb">
+              <img src="assets/images/logo3_tracker.png" alt="Tracker 365 logistics platform" loading="lazy" data-i18n-attr="alt: p3.img" />
+              <span class="project-status status-live" data-i18n="p3.status">Live · Active development</span>
             </div>
             <div class="project-body">
               <span class="project-type-tag">Web App</span>
-              <h3 class="project-title">SaaS Platform</h3>
+              <h3 class="project-title" data-i18n="p3.title">SaaS Platform</h3>
               <p class="project-stack">React · TypeScript · Vite · Supabase · Node.js</p>
-              <p class="project-desc">Enterprise multi-tenant logistics and fleet management platform delivering real-time dispatching, driver tracking, and supply chain transparency. Built with role-based access control (RBAC) featuring specialized operational dashboards for back-office dispatchers, suppliers, drivers, and clients. Powers dynamic QR-driven package scanning, end-to-end delivery milestone audits, and supplier-scoped catalog management. Engineered a zero-downtime database and auth migration from Firebase to Supabase (PostgreSQL with Row-Level Security and real-time WebSocket listeners), connected to a reactive, mobile-first React frontend. Developed with an AI-driven development workflow for fast, reviewed feature delivery.</p>
+              <p class="project-desc" data-i18n="p3.desc">Enterprise multi-tenant logistics and fleet management platform delivering real-time dispatching, driver tracking, and supply chain transparency. Built with role-based access control (RBAC) featuring specialized operational dashboards for back-office dispatchers, suppliers, drivers, and clients. Powers dynamic QR-driven package scanning, end-to-end delivery milestone audits, and supplier-scoped catalog management. Engineered a zero-downtime database and auth migration from Firebase to Supabase (PostgreSQL with Row-Level Security and real-time WebSocket listeners), connected to a reactive, mobile-first React frontend. Developed with an AI-driven development workflow for fast, reviewed feature delivery.</p>
               <div class="project-divider" aria-hidden="true"></div>
               <div class="project-links">
-                <a href="https://tracker-app-c6b36.web.app" class="project-link" aria-label="View live SaaS Platform">Live ↗</a>
-                <a href="https://github.com/dancarril2020-stack/tracker-app" class="project-link project-link-gh" aria-label="SaaS Platform on GitHub">GitHub ↗</a>
+                <a href="https://tracker-app-c6b36.web.app" class="project-link" aria-label="View live SaaS Platform" data-i18n="link.live" data-i18n-attr="aria-label: p3.link">Live ↗</a>
+                <a href="https://github.com/dancarril2020-stack/tracker-app" class="project-link project-link-gh" aria-label="SaaS Platform on GitHub" data-i18n-attr="aria-label: p3.gh">GitHub ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="project-card fade-up" aria-label="Project: Minister-App">
-            <div class="project-thumb thumb-cover" role="img" aria-label="Minister-App dashboard design">
-              <img src="assets/images/minister_app_dashboard.webp" alt="Minister-App dashboard" loading="lazy" />
-              <span class="project-status status-progress">In progress · Epic 1 of 6</span>
+          <article class="project-card fade-up" aria-label="Project: Minister-App" data-i18n-attr="aria-label: p4.aria">
+            <div class="project-thumb thumb-cover" role="img" aria-label="Minister-App dashboard design" data-i18n-attr="aria-label: p4.thumb">
+              <img src="assets/images/minister_app_dashboard.webp" alt="Minister-App dashboard" loading="lazy" data-i18n-attr="alt: p4.img" />
+              <span class="project-status status-progress" data-i18n="p4.status">In progress · Epic 1 of 6</span>
             </div>
             <div class="project-body">
-              <span class="project-type-tag">PWA · Open Source</span>
+              <span class="project-type-tag" data-i18n="p4.type">PWA · Open Source</span>
               <h3 class="project-title">Minister-App</h3>
               <p class="project-stack">React · TypeScript · Vite · Tailwind · Azure Functions · Cosmos DB</p>
-              <p class="project-desc">Offline-capable Progressive Web Application (PWA) designed to streamline community care, companionship tracking, and pastoral ministering operations. Delivers mobile-first member directories, family assignment trees, visit history logs, and hierarchical district views. Built with AI-driven development, organized into planned epics. Frontend engineered with React 18, TypeScript, Vite, and Tailwind CSS. Backed by a serverless Azure Functions API with Azure Cosmos DB for scalable NoSQL persistence. Development roadmap includes Leaflet/OpenStreetMap zone routing and Google Gemini AI integration for intelligent, balanced assignment suggestions.</p>
+              <p class="project-desc" data-i18n="p4.desc">Offline-capable Progressive Web Application (PWA) designed to streamline community care, companionship tracking, and pastoral ministering operations. Delivers mobile-first member directories, family assignment trees, visit history logs, and hierarchical district views. Built with AI-driven development, organized into planned epics. Frontend engineered with React 18, TypeScript, Vite, and Tailwind CSS. Backed by a serverless Azure Functions API with Azure Cosmos DB for scalable NoSQL persistence. Development roadmap includes Leaflet/OpenStreetMap zone routing and Google Gemini AI integration for intelligent, balanced assignment suggestions.</p>
               <div class="project-divider" aria-hidden="true"></div>
               <div class="project-links">
-                <a href="https://github.com/dancarril2020-stack/Minister-app" class="project-link project-link-gh" aria-label="Minister-App on GitHub">GitHub ↗</a>
+                <a href="https://github.com/dancarril2020-stack/Minister-app" class="project-link project-link-gh" aria-label="Minister-App on GitHub" data-i18n-attr="aria-label: p4.gh">GitHub ↗</a>
               </div>
             </div>
           </article>
 
 
-          <article class="project-card fade-up" aria-label="Project: NGO Website">
-            <div class="project-thumb thumb-logo" role="img" aria-label="Adampi Valencia website">
+          <article class="project-card fade-up" aria-label="Project: NGO Website" data-i18n-attr="aria-label: p5.aria">
+            <div class="project-thumb thumb-logo" role="img" aria-label="Adampi Valencia website" data-i18n-attr="aria-label: p5.thumb">
               <img src="assets/images/adampi_logo4.png" alt="Adampi Valencia" loading="lazy" />
-              <span class="project-status status-live">Live</span>
+              <span class="project-status status-live" data-i18n="p5.status">Live</span>
               
             </div>
             <div class="project-body">
-              <span class="project-type-tag">NGO Website</span>
-              <h3 class="project-title">NGO Website</h3>
+              <span class="project-type-tag" data-i18n="p5.type">NGO Website</span>
+              <h3 class="project-title" data-i18n="p5.title">NGO Website</h3>
               <p class="project-stack">WordPress · Elementor · Stripe</p>
-              <p class="project-desc">High-impact digital advocacy platform and community portal for the Asociación de Amputados Ibérica (ADAMPI), serving amputees, families, and healthcare advocates across Spain. Features an integrated Stripe donation engine supporting one-time and recurring contributions with PCI-compliant security and automated receipt generation. Designed for accessibility and community engagement, providing orthopedic resource directories, support event calendars, rehabilitation guides, and on-page SEO optimization ensuring vital help is accessible.</p>
+              <p class="project-desc" data-i18n="p5.desc">High-impact digital advocacy platform and community portal for the Asociación de Amputados Ibérica (ADAMPI), serving amputees, families, and healthcare advocates across Spain. Features an integrated Stripe donation engine supporting one-time and recurring contributions with PCI-compliant security and automated receipt generation. Designed for accessibility and community engagement, providing orthopedic resource directories, support event calendars, rehabilitation guides, and on-page SEO optimization ensuring vital help is accessible.</p>
               <div class="project-divider" aria-hidden="true"></div>
               <div class="project-links">
-                <a href="https://adampivalencia.com/" class="project-link" aria-label="View live Web site">Live ↗</a>
+                <a href="https://adampivalencia.com/" class="project-link" aria-label="View live Web site" data-i18n="link.live" data-i18n-attr="aria-label: p5.link">Live ↗</a>
                 <!-- <a href="#" class="project-link project-link-gh" aria-label="SaaS Dashboard on GitHub">GitHub ↗</a> -->
               </div>
             </div>
@@ -387,11 +398,11 @@
         </div>
       </div>
 
-      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Portfolio slides"></div>
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Portfolio slides" data-i18n-attr="aria-label: work.dots"></div>
 
       <div class="scroll-arrow-wrap" aria-hidden="true">
         <a href="#contact" class="scroll-arrow" aria-label="Scroll to contact section">
-          <span class="scroll-arrow-label">scroll</span>
+          <span class="scroll-arrow-label" data-i18n="scroll">scroll</span>
           <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true">
             <path d="M1 1L7 7L13 1" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -407,21 +418,19 @@
       <div class="contact-inner">
 
         <div class="contact-left fade-up">
-          <p class="section-label">Contact</p>
-          <h2 id="contact-heading" class="section-title">Get in touch</h2>
-          <p class="contact-tagline">
-            Have a project in mind? Looking for a project or hire me for you team?<br>
-            I'd love to hear from you. Let's build something great together.
-          </p>
+          <p class="section-label" data-i18n="contact.label">Contact</p>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.heading">Get in touch</h2>
+          <p class="contact-tagline" data-i18n="contact.tagline">Have a project in mind, or looking for someone to join your team?<br>
+            I'd love to hear from you. Let's build something great together.</p>
 
-          <ul class="contact-info-list" aria-label="Contact information">
+          <ul class="contact-info-list" aria-label="Contact information" data-i18n-attr="aria-label: contact.list">
             <li class="contact-info-item">
               <div class="contact-info-icon" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                   <path d="M1 3L7 8L13 3M1 3H13V11H1V3Z" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </div>
-              <a href="mailto:dancarril22@gmail.com" aria-label="Send email to dancarril22@gmail.com">
+              <a href="mailto:dancarril22@gmail.com" aria-label="Send email to dancarril22@gmail.com" data-i18n-attr="aria-label: contact.email">
                 <span class="contact-info-text">dancarril22@gmail.com</span>
               </a>
             </li>
@@ -432,7 +441,7 @@
                   <path d="M4 6v4M4 4v.5M7 10V7c0-1 .5-1.5 1.5-1.5S10 6 10 7v3M7 7h3" stroke="#9ca3af" stroke-width="1.2" stroke-linecap="round"/>
                 </svg>
               </div>
-              <a href="https://www.linkedin.com/in/daniel-carril-569a76131/" target="_blank" rel="noopener noreferrer" aria-label="Daniel Carril on LinkedIn (opens in new tab)">
+              <a href="https://www.linkedin.com/in/daniel-carril-569a76131/" target="_blank" rel="noopener noreferrer" aria-label="Daniel Carril on LinkedIn (opens in new tab)" data-i18n-attr="aria-label: contact.linkedin">
                 <span class="contact-info-text">linkedin.com/in/daniel-carril-569a76131/</span>
               </a>
             </li>
@@ -442,7 +451,7 @@
                   <path d="M7 1C3.686 1 1 3.686 1 7c0 2.654 1.721 4.903 4.107 5.698.3.055.41-.13.41-.29v-1.01c-1.67.362-2.02-.806-2.02-.806-.273-.693-.667-.878-.667-.878-.545-.373.041-.365.041-.365.603.042.92.619.92.619.536.919 1.407.654 1.75.5.055-.388.21-.654.38-.804-1.332-.152-2.733-.666-2.733-2.965 0-.655.234-1.19.619-1.61-.062-.152-.268-.762.058-1.588 0 0 .504-.161 1.65.615A5.75 5.75 0 017 4.33c.51.002 1.023.069 1.502.203 1.145-.776 1.648-.615 1.648-.615.327.826.12 1.436.059 1.588.385.42.618.955.618 1.61 0 2.306-1.403 2.812-2.74 2.96.216.186.407.552.407 1.113v1.648c0 .16.108.347.413.288C11.28 11.9 13 9.652 13 7c0-3.314-2.686-6-6-6z" fill="#9ca3af"/>
                 </svg>
               </div>
-              <a href="https://github.com/dancarril2020-stack" target="_blank" rel="noopener noreferrer" aria-label="Daniel Carril on GitHub (opens in new tab)">
+              <a href="https://github.com/dancarril2020-stack" target="_blank" rel="noopener noreferrer" aria-label="Daniel Carril on GitHub (opens in new tab)" data-i18n-attr="aria-label: contact.github">
                 <span class="contact-info-text">github.com/dancarril2020-stack</span>
               </a>
             </li>
@@ -450,22 +459,22 @@
         </div>
 
         <div class="fade-up">
-          <form class="contact-form" action="https://formspree.io/f/mgorjkka" method="POST" aria-label="Contact form" novalidate>
+          <form class="contact-form" action="https://formspree.io/f/mgorjkka" method="POST" aria-label="Contact form" data-i18n-attr="aria-label: form.aria" novalidate>
             <div class="form-group">
-              <label for="name" class="form-label">Name</label>
-              <input id="name" name="name" type="text" class="form-input" placeholder="Your name" autocomplete="name" required />
+              <label for="name" class="form-label" data-i18n="form.name">Name</label>
+              <input id="name" name="name" type="text" class="form-input" placeholder="Your name" data-i18n-attr="placeholder: form.name.ph" autocomplete="name" required />
             </div>
             <div class="form-group">
-              <label for="email" class="form-label">Email</label>
-              <input id="email" name="email" type="email" class="form-input" placeholder="your@email.com" autocomplete="email" required />
+              <label for="email" class="form-label" data-i18n="form.email">Email</label>
+              <input id="email" name="email" type="email" class="form-input" placeholder="your@email.com" data-i18n-attr="placeholder: form.email.ph" autocomplete="email" required />
             </div>
             <div class="form-group">
-              <label for="message" class="form-label">Message</label>
-              <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project..." required></textarea>
+              <label for="message" class="form-label" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" class="form-textarea" placeholder="Tell me about your project..." data-i18n-attr="placeholder: form.message.ph" required></textarea>
             </div>
             <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" />
-            <button type="submit" class="btn-submit" aria-label="Send contact message">
-              Send message
+            <button type="submit" class="btn-submit" aria-label="Send contact message" data-i18n-attr="aria-label: form.send.aria">
+              <span data-i18n="form.send">Send message</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -483,11 +492,12 @@
        FOOTER
   ═══════════════════════════════════════════ -->
   <footer role="contentinfo">
-    <span class="footer-copy">© 2026 Daniel Carril. All rights reserved.</span>
+    <span class="footer-copy" data-i18n="footer.copy">© 2026 Daniel Carril. All rights reserved.</span>
     <span class="footer-right">dancarril22@gmail.com</span>
   </footer>
 
   <!-- ═══ Scripts ═══ -->
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 
 </body>

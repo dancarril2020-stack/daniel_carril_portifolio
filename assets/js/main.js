@@ -1,10 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════
-   main.js — John Doe Portfolio
-   Author: John Doe
+   main.js — Daniel Carril Portfolio
+   Author: Daniel Carril
    Description: Main scripts for portfolio landing page
 ═══════════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
+
+  /* Translated strings from i18n.js (falls back to the key's English text) */
+  const i18n = window.i18n || { t: k => k, onChange: () => {} };
+  const t    = (key, vars) => i18n.t(key, vars);
 
   /* ─────────────────────────────────────────
      PORTFOLIO CAROUSEL
@@ -42,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dot = document.createElement('button');
       dot.className = 'dot' + (i === 0 ? ' active' : '');
       dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+      dot.setAttribute('aria-label', t('work.dot', { n: i + 1 }));
       dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
       dot.addEventListener('click', () => goTo(i));
       dotsWrap.appendChild(dot);
@@ -103,6 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   calcDimensions();
   buildDots();
+
+  i18n.onChange(() => {
+    if (!dotsWrap) return;
+    dotsWrap.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.setAttribute('aria-label', t('work.dot', { n: i + 1 }));
+    });
+  });
 
 
   /* ─────────────────────────────────────────
@@ -166,14 +177,14 @@ document.addEventListener('DOMContentLoaded', () => {
      HAMBURGER MENU
   ───────────────────────────────────────── */
   const menuToggle = document.querySelector('.menu-toggle');
-  const mobileNav  = document.querySelector('nav[aria-label="Main navigation"]');
+  const mobileNav  = document.querySelector('.main-nav');
 
   if (menuToggle && mobileNav) {
     menuToggle.addEventListener('click', () => {
       const isOpen = menuToggle.classList.toggle('open');
       mobileNav.classList.toggle('open', isOpen);
       menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      menuToggle.setAttribute('aria-label', t(isOpen ? 'menu.close' : 'menu.open'));
     });
 
     mobileNav.querySelectorAll('.nav-link').forEach(link => {
@@ -181,8 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.classList.remove('open');
         mobileNav.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        menuToggle.setAttribute('aria-label', t('menu.open'));
       });
+    });
+
+    i18n.onChange(() => {
+      menuToggle.setAttribute('aria-label', t(menuToggle.classList.contains('open') ? 'menu.close' : 'menu.open'));
     });
   }
 
@@ -198,12 +213,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (themeToggle) {
       themeToggle.setAttribute(
         'aria-label',
-        theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+        t(theme === 'light' ? 'theme.toDark' : 'theme.toLight')
       );
     }
   }
 
   applyTheme(localStorage.getItem('theme') || 'light');
+  i18n.onChange(() => applyTheme(htmlEl.dataset.theme));
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -234,13 +250,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = data.get('message')?.trim();
 
       if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        btn.innerHTML = 'Please fill all fields correctly';
+        btn.textContent = t('form.invalid');
         setTimeout(() => { btn.innerHTML = originalHTML; }, 3000);
         return;
       }
 
       btn.disabled   = true;
-      btn.innerHTML  = 'Sending…';
+      btn.textContent = t('form.sending');
       btn.style.opacity = '0.7';
 
       try {
@@ -251,9 +267,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (res.ok) {
-          btn.innerHTML      = 'Message sent ✓';
+          btn.textContent    = t('form.sent');
           btn.style.opacity  = '1';
-          btn.style.color    = 'var(--green)';
           form.reset();
 
           setTimeout(() => {
@@ -266,8 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error('Server error');
         }
       } catch {
-        btn.innerHTML      = 'Failed — try again';
-        btn.style.color    = '#e55';
+        btn.textContent    = t('form.failed');
         btn.style.opacity  = '1';
 
         setTimeout(() => {
