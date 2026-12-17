@@ -654,8 +654,12 @@ section {
   overflow: hidden;
   background: var(--hero-image-base);
   border-bottom: 1px solid var(--border);
-  padding: 110px 64px 0;
+  padding: clamp(120px, 23vh, 230px) 64px 0;
+  /* Top-anchored so opening a stack group grows the card downward
+     instead of re-centring (and shifting) the whole hero */
+  justify-content: flex-start;
 }
+#home.hero .scroll-arrow-wrap { margin-top: auto; }
 
 html[data-theme="light"] #home.hero {
   --hero-text:        #0F172A;
@@ -706,7 +710,7 @@ html[data-theme="light"] #home.hero {
   margin: 0 auto;
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 48px;
 }
@@ -867,27 +871,54 @@ h1.hero-heading {
   font-size: 15px;
   font-weight: 700;
   color: var(--card-name);
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .stack-groups {
   display: flex;
   flex-direction: column;
-  gap: 14px;
 }
+/* Collapsible groups (<details>): label row + arrow, chips revealed on open */
+.stack-group { border-top: 1px solid var(--card-divider); }
+.stack-group:last-child { border-bottom: 1px solid var(--card-divider); }
 .stack-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--card-muted);
-  margin-bottom: 7px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color var(--transition);
 }
+.stack-label::-webkit-details-marker { display: none; }
+.stack-label::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+.stack-group[open] > .stack-label::after { transform: translateY(2px) rotate(-135deg); }
+.stack-label:hover,
+.stack-group[open] > .stack-label { color: var(--card-name); }
+.stack-label:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
 .stack-chips {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  padding: 2px 2px 14px;
 }
 .stack-chips li {
   font-size: 12px;
